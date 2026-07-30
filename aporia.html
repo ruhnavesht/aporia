@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APORIA — A Journal of Philosophy &amp; Verse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE3D3;
+    --paper-dark:#DDD3BB;
+    --paper-deep:#CFC3A6;
+    --ink:#211D19;
+    --ink-soft:#524A3F;
+    --indigo:#2F3B57;
+    --indigo-soft:#4a5878;
+    --rust:#8B3A2B;
+    --sage:#5C6B52;
+    --gold:#AD8A54;
+    --serif-display:'Fraunces', serif;
+    --serif-body:'Newsreader', serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif-body);
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--indigo);color:var(--paper);}
+
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* subtle paper texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:2000;
+    opacity:.035;
+    mix-blend-mode:multiply;
+    background-image:
+      repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 3px);
+    background-size: 3px 3px;
+  }
+
+  /* progress bar */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;background:var(--rust);
+    width:0%;z-index:3000;transition:width .1s linear;
+  }
+
+  /* ===== MASTHEAD ===== */
+  header.masthead{
+    position:sticky;top:0;z-index:1000;
+    background:var(--paper);
+    border-bottom:1px solid rgba(33,29,25,.18);
+  }
+  .ticker-row{
+    background:var(--ink);
+    color:var(--paper-dark);
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.03em;
+    overflow:hidden;
+    white-space:nowrap;
+    padding:7px 0;
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 42s linear infinite;
+  }
+  @keyframes ticker{ from{transform:translateX(0);} to{transform:translateX(-100%);} }
+  .ticker-track span{margin-right:56px;color:var(--gold);}
+  .ticker-track span em{color:var(--paper-dark);font-style:italic;opacity:.75;}
+
+  .masthead-main{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    padding:22px 0 16px;
+    flex-wrap:wrap;gap:14px;
+  }
+  .wordmark{
+    font-family:var(--serif-display);
+    font-weight:600;
+    font-size:44px;
+    letter-spacing:.01em;
+    line-height:1;
+  }
+  .wordmark sup{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:400;
+    color:var(--rust);
+    vertical-align:super;
+    margin-left:4px;
+  }
+  .issue-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  nav.primary{
+    border-top:1px solid rgba(33,29,25,.18);
+    display:flex;gap:0;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    overflow-x:auto;
+  }
+  nav.primary a{
+    text-decoration:none;padding:12px 18px;color:var(--ink-soft);
+    border-right:1px solid rgba(33,29,25,.12);
+    white-space:nowrap;
+    transition:background .15s, color .15s;
+  }
+  nav.primary a:hover{background:var(--paper-dark);color:var(--ink);}
+  nav.primary a:first-child{padding-left:0;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:90px 0 70px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--rust);margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--rust);display:inline-block;}
+  .hero h1{
+    font-family:var(--serif-display);
+    font-weight:450;
+    font-size:clamp(40px, 6vw, 74px);
+    line-height:1.03;
+    margin:0 0 26px;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--indigo);}
+  .hero p.lede{
+    font-size:19px;color:var(--ink-soft);max-width:52ch;margin:0 0 30px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+    text-transform:uppercase;text-decoration:none;
+    padding:13px 22px;border:1px solid var(--ink);
+    display:inline-block;transition:.18s;
+  }
+  .btn.solid{background:var(--ink);color:var(--paper);}
+  .btn.solid:hover{background:var(--indigo);border-color:var(--indigo);}
+  .btn.line:hover{background:var(--ink);color:var(--paper);}
+
+  .epigraph-card{
+    background:var(--paper-dark);
+    border-left:3px solid var(--gold);
+    padding:26px 26px 22px;
+  }
+  .epigraph-card blockquote{
+    margin:0 0 14px;font-family:var(--serif-display);font-style:italic;
+    font-size:21px;line-height:1.35;color:var(--ink);
+  }
+  .epigraph-card cite{
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);
+    font-style:normal;letter-spacing:.03em;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    border-top:2px solid var(--ink);border-bottom:1px solid rgba(33,29,25,.25);
+    padding:10px 0;margin-bottom:44px;
+  }
+  .section-head h2{
+    font-family:var(--serif-display);font-weight:500;font-size:26px;margin:0;
+    letter-spacing:.01em;
+  }
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+  section{padding:64px 0;}
+  section.alt{background:var(--paper-dark);}
+
+  /* ===== TOC ===== */
+  .toc-list{list-style:none;margin:0;padding:0;}
+  .toc-list li{
+    display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;
+    padding:18px 0;border-bottom:1px solid rgba(33,29,25,.16);
+  }
+  .toc-list li:first-child{padding-top:0;}
+  .toc-num{font-family:var(--mono);color:var(--rust);font-size:14px;}
+  .toc-title{font-family:var(--serif-display);font-size:21px;font-weight:450;}
+  .toc-title a{text-decoration:none;}
+  .toc-title a:hover{color:var(--indigo);}
+  .toc-sub{display:block;font-family:var(--serif-body);font-size:14px;color:var(--ink-soft);font-style:italic;margin-top:3px;}
+  .toc-tag{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-soft);align-self:center;
+  }
+
+  /* ===== ESSAY / MARGINALIA (signature element) ===== */
+  .essay-layout{
+    display:grid;grid-template-columns:1fr 230px;gap:50px;
+  }
+  .essay-head{margin-bottom:6px;}
+  .essay-kicker{font-family:var(--mono);font-size:12px;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;}
+  .essay-title{font-family:var(--serif-display);font-size:clamp(30px,4vw,42px);font-weight:500;margin:8px 0 10px;line-height:1.1;}
+  .essay-byline{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin-bottom:30px;}
+  .essay-body p{margin:0 0 22px;font-size:18.5px;}
+  .essay-body p:first-of-type::first-letter{
+    font-family:var(--serif-display);
+    font-size:64px;font-weight:600;float:left;line-height:.8;
+    padding-right:10px;padding-top:6px;color:var(--indigo);
+  }
+  .note-anchor{
+    position:relative;border-bottom:1px dotted var(--rust);cursor:help;
+  }
+  .note-anchor sup{font-family:var(--mono);font-size:10px;color:var(--rust);}
+
+  .marginalia-rail{position:relative;}
+  .margin-note{
+    font-family:'Fraunces', serif;font-style:italic;font-size:14.5px;
+    color:var(--rust);line-height:1.4;padding:10px 0 10px 16px;
+    border-left:1px solid rgba(139,58,43,.4);
+    margin-bottom:38px;position:relative;
+    opacity:.85;
+  }
+  .margin-note .tag{
+    display:block;font-family:var(--mono);font-style:normal;font-size:10px;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px;
+  }
+
+  .footnotes{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(33,29,25,.25);
+    font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);
+  }
+  .footnotes li{margin-bottom:8px;}
+
+  /* ===== POETRY ===== */
+  .poem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+  .poem-card{
+    background:var(--paper);border:1px solid rgba(33,29,25,.2);
+    padding:30px 26px 26px;display:flex;flex-direction:column;
+  }
+  .poem-tag{font-family:var(--mono);font-size:11px;color:var(--sage);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;}
+  .poem-title{font-family:var(--serif-display);font-style:italic;font-size:23px;font-weight:500;margin:0 0 18px;}
+  .poem-body{font-family:var(--serif-body);font-size:16.5px;line-height:1.85;white-space:pre-line;flex:1;color:var(--ink);}
+  .poem-author{margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);border-top:1px solid rgba(33,29,25,.15);padding-top:12px;}
+
+  /* ===== DIALOGUE ===== */
+  .dialogue{max-width:760px;}
+  .exchange{display:grid;grid-template-columns:130px 1fr;gap:22px;margin-bottom:26px;}
+  .speaker{
+    font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--indigo);padding-top:3px;
+  }
+  .line{font-size:18px;}
+  .line em{color:var(--rust);font-style:italic;}
+  .stage{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);font-style:italic;margin:20px 0;padding-left:130px;}
+
+  /* ===== ARCHIVE ===== */
+  .archive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(33,29,25,.25);border:1px solid rgba(33,29,25,.25);}
+  .archive-item{
+    background:var(--paper);padding:26px 20px;transition:background .15s;cursor:pointer;
+  }
+  .archive-item:hover{background:var(--paper-dark);}
+  .archive-issue{font-family:var(--mono);font-size:11px;color:var(--rust);margin-bottom:10px;}
+  .archive-theme{font-family:var(--serif-display);font-size:19px;font-weight:500;margin-bottom:8px;}
+  .archive-date{font-family:var(--mono);font-size:11px;color:var(--ink-soft);}
+
+  /* ===== SUBMISSIONS / NEWSLETTER ===== */
+  .call-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .call-grid h3{font-family:var(--serif-display);font-size:26px;font-weight:500;margin:0 0 14px;}
+  .call-grid p{color:var(--ink-soft);margin:0 0 18px;}
+  .field-row{display:flex;gap:0;margin-top:20px;border:1px solid var(--ink);}
+  .field-row input{
+    flex:1;border:none;background:transparent;padding:14px 16px;
+    font-family:var(--serif-body);font-size:15px;color:var(--ink);outline:none;
+  }
+  .field-row input::placeholder{color:var(--ink-soft);}
+  .field-row button{
+    border:none;background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    padding:0 22px;cursor:pointer;transition:.15s;
+  }
+  .field-row button:hover{background:var(--indigo);}
+  .form-note{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:10px;}
+  .genres{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .genre-pill{
+    font-family:var(--mono);font-size:11.5px;padding:7px 14px;border:1px solid var(--ink);
+  }
+
+  /* ===== FOOTER / COLOPHON ===== */
+  footer{background:var(--ink);color:var(--paper-dark);padding:56px 0 30px;}
+  .colophon{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+  .colophon h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:0 0 16px;}
+  .colophon p, .colophon a{font-size:14px;line-height:1.7;color:var(--paper-dark);text-decoration:none;opacity:.85;}
+  .colophon-list{list-style:none;padding:0;margin:0;}
+  .colophon-list li{margin-bottom:8px;}
+  .colophon-list a:hover{opacity:1;text-decoration:underline;}
+  .foot-word{font-family:var(--serif-display);font-style:italic;font-size:28px;color:var(--paper-dark);margin-bottom:10px;}
+  .fine{
+    border-top:1px solid rgba(234,227,211,.18);padding-top:22px;
+    font-family:var(--mono);font-size:11px;color:rgba(234,227,211,.55);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;}
+    .essay-layout{grid-template-columns:1fr;}
+    .marginalia-rail{display:flex;flex-direction:column;}
+    .poem-grid{grid-template-columns:1fr;}
+    .archive-grid{grid-template-columns:repeat(2,1fr);}
+    .call-grid{grid-template-columns:1fr;}
+    .colophon{grid-template-columns:1fr 1fr;}
+    .exchange{grid-template-columns:90px 1fr;gap:14px;}
+    .stage{padding-left:90px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+    .reveal{transition:none;opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="masthead">
+  <div class="ticker-row">
+    <div class="ticker-track">
+      <span>"To philosophize is to learn how to keep asking." <em>— from this issue's editorial</em></span>
+      <span>Submissions for No. 15, <em>On Silence</em>, close September 30</span>
+      <span>New dialogue: <em>Whether a Shadow Can Lie</em></span>
+      <span>"The poem does not conclude; it withholds." <em>— Marginalia, p. 12</em></span>
+      <span>Reading series returns to the archive this week</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="masthead-main">
+      <div class="wordmark">APORIA<sup>JOURNAL</sup></div>
+      <div class="issue-meta">No. 14 — Midsummer MMXXVI<br>Philosophy · Poetry · Dialogue</div>
+    </div>
+    <nav class="primary">
+      <a href="#contents">Contents</a>
+      <a href="#essay">Essays</a>
+      <a href="#poetry">Poetry</a>
+      <a href="#dialogue">Dialogues</a>
+      <a href="#archive">Archive</a>
+      <a href="#submit">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Issue No. 14 · On Dwelling</div>
+      <h1>A journal for those who would rather <em>question well</em><br>than answer quickly.</h1>
+      <p class="lede">Aporia gathers essays, poems, and dialogues from writers who treat uncertainty as a discipline rather than a failure — where an argument can end in a further question, and a poem is permitted to mean two things at once.</p>
+      <div class="hero-actions">
+        <a href="#contents" class="btn solid">Read the Current Issue</a>
+        <a href="#archive" class="btn line">Browse the Archive</a>
+      </div>
+    </div>
+    <div class="epigraph-card reveal">
+      <blockquote>"We do not dwell in certainty. We dwell in the room certainty left behind, and call the furniture our questions."</blockquote>
+      <cite>— From the editorial, Issue No. 14</cite>
+    </div>
+  </div>
+</section>
+
+<section id="contents">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>In This Issue</h2>
+      <span class="section-num">No. 14 / Contents</span>
+    </div>
+    <ul class="toc-list reveal">
+      <li>
+        <span class="toc-num">01</span>
+        <span class="toc-title"><a href="#essay">On Not Knowing Where a Room Ends
+          <span class="toc-sub">an essay on aporia as a way of living, not merely a rhetorical figure</span></a></span>
+        <span class="toc-tag">Essay</span>
+      </li>
+      <li>
+        <span class="toc-num">02</span>
+        <span class="toc-title"><a href="#poetry">Three Poems on Threshold, Weight, and the Unsaid
+          <span class="toc-sub">verse on the spaces between rooms, between sentences, between people</span></a></span>
+        <span class="toc-tag">Poetry</span>
+      </li>
+      <li>
+        <span class="toc-num">03</span>
+        <span class="toc-title"><a href="#dialogue">Whether a Shadow Can Lie
+          <span class="toc-sub">a dialogue between Elenor and Thales on the ethics of representation</span></a></span>
+        <span class="toc-tag">Dialogue</span>
+      </li>
+      <li>
+        <span class="toc-num">04</span>
+        <span class="toc-title"><a href="#archive">Fourteen Issues, Fourteen Rooms
+          <span class="toc-sub">an archive of past themes, from Silence to Method to the Unread Book</span></a></span>
+        <span class="toc-tag">Archive</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="essay" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Essay</h2>
+      <span class="section-num">§ 01</span>
+    </div>
+    <div class="essay-layout">
+      <article>
+        <div class="essay-head">
+          <div class="essay-kicker">Epistemology / Everyday Life</div>
+          <h1 class="essay-title">On Not Knowing Where a Room Ends</h1>
+          <div class="essay-byline">by Mireille Sorel · 11 min read · Issue No. 14</div>
+        </div>
+        <div class="essay-body">
+          <p>Aporia was once a technical embarrassment — the moment in a Socratic dialogue when the interlocutor, having agreed to every step, arrives at a conclusion he cannot accept and a premise he cannot abandon.<span class="note-anchor" data-note="1"> He stands in the room he built and finds no door.<sup>1</sup></span> Modern usage has softened the word into a synonym for confusion, but the original sense was narrower and more useful: aporia names not the absence of an answer but the presence of two answers that cannot both be true, held by a mind unwilling to discard either.</p>
+          <p>We tend to treat this state as a stop along the way to knowledge, a red light we wait out. I want to suggest instead that it is a room we are meant to furnish and live in — that the discomfort of holding contradictory convictions is not a failure of thought but one of its more honest postures.<span class="note-anchor" data-note="2"> Consider how rarely a genuinely difficult question resolves; more often it is outlived.<sup>2</sup></span></p>
+          <p>Take the question of whether a life can be evaluated before it ends. Aristotle thought not — call no man happy until he is dead, since fortune can still undo him. And yet we praise the living, console the grieving with claims about a life's shape, and plan our own days as though the story so far already means something.<span class="note-anchor" data-note="3"> Both postures are load-bearing. Neither survives close inspection.<sup>3</sup></span> To insist on resolving this would cost us either our patience with the dead or our courage with the living.</p>
+          <p>What aporia asks of us, then, is not resignation but a kind of double residency: to act with conviction inside a question we have not settled. A doctor delivers a prognosis she knows is a probability dressed as a sentence. A parent teaches a child rules she privately suspects admit exceptions she cannot yet articulate. This is not hypocrisy. It is the ordinary shape of practical life, which cannot wait for theory to finish its work.</p>
+          <p>The mistake, I think, is imagining that the philosopher's task is to empty the room of its second chair — to argue until only one position remains standing. Sometimes that is right. But sometimes the more honest labor is to describe, with as much precision as we can manage, exactly how the room is built: where the walls truly meet, and where they only appear to.</p>
+        </div>
+        <ol class="footnotes">
+          <li>1. Plato, <em>Meno</em> 80a–b — the "torpedo fish" passage, where Socrates is likened to a numbing ray.</li>
+          <li>2. Cf. the pragmatist suspicion that some philosophical disputes end not in resolution but in exhaustion of interest.</li>
+          <li>3. See Nagel's discussion of posthumous harm for the mirror-image difficulty at the other end of a life.</li>
+        </ol>
+      </article>
+      <aside class="marginalia-rail">
+        <div class="margin-note reveal">
+          <span class="tag">Marginalia</span>
+          Compare to Keats's "negative capability" — the capacity to remain in uncertainty without an irritable reaching after fact.
+        </div>
+        <div class="margin-note reveal">
+          <span class="tag">Reader's note</span>
+          Is this a claim about knowledge, or a claim about temperament? The essay never quite says.
+        </div>
+        <div class="margin-note reveal">
+          <span class="tag">Cross-reference</span>
+          See Issue No. 9, "The Ethics of the Provisional," for a companion argument on unfinished belief.
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="poetry">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Poetry</h2>
+      <span class="section-num">§ 02</span>
+    </div>
+    <div class="poem-grid">
+      <div class="poem-card reveal">
+        <div class="poem-tag">Verse · Threshold</div>
+        <div class="poem-title">The Doorway Keeps No Ledger</div>
+        <div class="poem-body">I have stood so long in this frame
+the house has forgotten
+which room I belong to.
+
+Neither hallway claims me.
+Neither light.
+
+Somewhere a hinge decides
+without asking the door
+which way is arrival
+and which is leaving something
+you meant to finish.</div>
+        <div class="poem-author">— Adaeze Nwosu</div>
+      </div>
+
+      <div class="poem-card reveal">
+        <div class="poem-tag">Verse · Weight</div>
+        <div class="poem-title">What the Scale Cannot Hold</div>
+        <div class="poem-body">You want to know how much
+the year weighed.
+
+I can tell you the funerals,
+the four good mornings,
+the phone call I let ring
+into a decision.
+
+I cannot tell you the number.
+Grief does not sit still
+long enough to be measured —
+it keeps shifting its foot
+to seem lighter than it is.</div>
+        <div class="poem-author">— Tomasz Wieczorek</div>
+      </div>
+
+      <div class="poem-card reveal">
+        <div class="poem-tag">Verse · The Unsaid</div>
+        <div class="poem-title">Instructions for Leaving a Sentence Unfinished</div>
+        <div class="poem-body">Stop where the breath
+still believes in the next word.
+
+Let the listener build
+the room you didn't.
+
+This is not cowardice.
+Some doors are kinder
+closed by another hand
+than the one that built the wall.
+
+Say the true half.
+Trust the silence
+to carry its own weight
+to shore.</div>
+        <div class="poem-author">— Mireille Sorel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dialogue" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Dialogue</h2>
+      <span class="section-num">§ 03</span>
+    </div>
+    <div class="dialogue reveal">
+      <p style="font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:26px;">Whether a Shadow Can Lie — a dialogue in the old manner</p>
+
+      <div class="exchange">
+        <div class="speaker">Elenor</div>
+        <div class="line">You keep saying the portrait flatters her. But a shadow falls where it falls — how can a likeness lie, if it is only light doing what light does?</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Thales</div>
+        <div class="line">Because the painter chose the hour. Noon would have hidden nothing. She was painted at four o'clock, when every shadow forgives.</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Elenor</div>
+        <div class="line">Then the lie is in the choosing, not the light. <em>That</em> I can accept — but you called the portrait itself a falsehood.</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Thales</div>
+        <div class="line">Is there a difference, in the end, between the hand that lies and the light it arranges to lie for it?</div>
+      </div>
+
+      <div class="stage">(a pause; Elenor sets down the frame)</div>
+
+      <div class="exchange">
+        <div class="speaker">Elenor</div>
+        <div class="line">By your account no likeness is innocent — every angle is a decision, and every decision a kind of persuasion.</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Thales</div>
+        <div class="line">Yes. I only ask that we stop calling the persuasive ones "true" and the unflattering ones "honest," as though honesty had a single acceptable shadow.</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Elenor</div>
+        <div class="line">Then what would you have the painter do?</div>
+      </div>
+      <div class="exchange">
+        <div class="speaker">Thales</div>
+        <div class="line">Sign the hour on the frame. Let the viewer know which light they are trusting, and let them choose what to forgive for themselves.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Archive</h2>
+      <span class="section-num">§ 04 / Issues 07–13</span>
+    </div>
+    <div class="archive-grid reveal">
+      <div class="archive-item"><div class="archive-issue">No. 13</div><div class="archive-theme">On Method</div><div class="archive-date">Spring MMXXVI</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 12</div><div class="archive-theme">The Unread Book</div><div class="archive-date">Winter MMXXV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 11</div><div class="archive-theme">On Waiting</div><div class="archive-date">Autumn MMXXV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 10</div><div class="archive-theme">Borrowed Grief</div><div class="archive-date">Summer MMXXV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 09</div><div class="archive-theme">The Provisional</div><div class="archive-date">Spring MMXXV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 08</div><div class="archive-theme">On Translation</div><div class="archive-date">Winter MMXXIV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 07</div><div class="archive-theme">The Second Question</div><div class="archive-date">Autumn MMXXIV</div></div>
+      <div class="archive-item"><div class="archive-issue">No. 06</div><div class="archive-theme">On Ruins</div><div class="archive-date">Summer MMXXIV</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="submit" class="alt">
+  <div class="wrap">
+    <div class="call-grid">
+      <div class="reveal">
+        <h3>Write for the next room</h3>
+        <p>Issue No. 15, <em>On Silence</em>, is open for submissions. We read philosophical essays that argue with patience, poetry that trusts the line break, and dialogues willing to leave a question unresolved.</p>
+        <div class="genres">
+          <span class="genre-pill">Essays, 1500–3500 words</span>
+          <span class="genre-pill">Poetry, up to 5 poems</span>
+          <span class="genre-pill">Dialogues</span>
+          <span class="genre-pill">Book Notes</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Receive the next issue</h3>
+        <p>A quiet, occasional letter — new pieces, an editor's note, nothing more. No more than once a month.</p>
+        <form class="field-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed'; this.querySelector('input').value='';">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="form-note">No archives sold, no data shared. Unsubscribe from any letter.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">
+      <div>
+        <div class="foot-word">Aporia</div>
+        <p>A quarterly journal of philosophy, poetry, and dialogue, edited by a small and argumentative staff who mostly agree to disagree.</p>
+      </div>
+      <div>
+        <h4>Read</h4>
+        <ul class="colophon-list">
+          <li><a href="#contents">Current Issue</a></li>
+          <li><a href="#archive">Archive</a></li>
+          <li><a href="#essay">Essays</a></li>
+          <li><a href="#poetry">Poetry</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Journal</h4>
+        <ul class="colophon-list">
+          <li><a href="#submit">Submit Work</a></li>
+          <li><a href="#submit">Subscribe</a></li>
+          <li><a href="#dialogue">Dialogues</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Colophon</h4>
+        <p>Set in Fraunces and Newsreader. Typeset on paper the colour of old argument. No template was found flattering enough, so we built our own.</p>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© MMXXVI Aporia Journal. All pieces © their authors.</span>
+      <span>Issue No. 14 — Midsummer — Set by hand, mostly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reading progress bar
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = scrolled + '%';
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // footnote anchors: tap/click to flash the corresponding footnote
+  document.querySelectorAll('.note-anchor').forEach(el => {
+    el.addEventListener('click', () => {
+      const notes = document.querySelector('.footnotes');
+      if (notes) notes.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+</script>
+
+</body>
+</html>
